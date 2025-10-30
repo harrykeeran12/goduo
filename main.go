@@ -7,6 +7,7 @@ import (
 	"log"
 	"net/http"
 	"os"
+	"time"
 )
 
 func main() {
@@ -56,6 +57,30 @@ func main() {
 
 	streakNumber := data.DuolingoUsers[0].StreakData.CurrentStreak.Length
 
-	fmt.Printf("Your Duolingo streak has lasted for %v days! \n", streakNumber)
+	lastUpdated, err := time.Parse("2006-01-02", data.DuolingoUsers[0].StreakData.CurrentStreak.EndDate)
+	if err != nil {
+		log.Fatal(err)
+	}
+
+
+	todayDate := time.Now()
+
+	// fmt.Printf("Today's date is %v\n", todayDate)
+
+	// fmt.Printf("Streak was last updated on %v\n", lastUpdated)
+
+	a,b,c := todayDate.Date()
+	d,e,f := lastUpdated.Date()
+
+	// fmt.Println(a == d)
+	// fmt.Println(b == e)
+	// fmt.Println(c == f)
+
+	if a == d && b == e && c == f{
+		fmt.Printf("Your Duolingo streak has lasted for %v days! \n", streakNumber)
+	} else{
+		fmt.Printf("Time to do your Duolingo today!\n")
+	}
+
 
 }
