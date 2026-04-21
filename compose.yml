@@ -1,0 +1,8 @@
+services:
+  web:
+    build: .
+    restart: always
+    ports:
+      - "3333:3333"
+    environment:
+      - DUOLINGO_USERNAME=<USERNAME>
